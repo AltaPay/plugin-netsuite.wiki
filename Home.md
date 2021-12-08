@@ -19,7 +19,7 @@ Installing this plug-in will enable the web shop to handle card transactions thr
 
 [Reconciliation](#reconciliation)
 
-[FAQ](#faq)
+[FAQs](#faqs)
 
 
 # Installation
@@ -600,7 +600,7 @@ Click on the “Select file” and select a funding file that has been downloade
 
 When the funding file is successfully uploaded, there will be a message “Funding files successfully handled” and there will be an option to upload another funding file. If the funding data couldn’t be populated within NetSuite, log entries will be shown, leading up to the error. For further details, see the log files.
 
-# FAQ
+# FAQs
 
 **Where can I find the log files?**
 > In the case where you experience an issue with the AltaPay bundle we would like you to provide us with the steps leading to the issue and a log file. You can access the log file by following three simple steps.
