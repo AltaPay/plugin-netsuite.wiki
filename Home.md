@@ -90,7 +90,7 @@ The standard configuration connects the bundle with the test gateway. Follow the
 
 ![configuring_edit](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/configuration_edit.jpg)
 
-![configuring_save](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/configuration_save.png)
+<img src="https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/configuration_save.png" alt="configuring_edit" height="400">
 
 **Credit/debit cards**
 
