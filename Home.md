@@ -21,7 +21,7 @@ Installing this plug-in will enable the web shop to handle card transactions thr
 
 [Reconciliation](#reconciliation)
 
-[FAQs](#faqs)
+[FAQ](#faq)
 
 
 # Installation
@@ -92,13 +92,14 @@ The standard configuration connects the bundle with the test gateway. Follow the
 
 <img src="https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/configuration_save.png" alt="configuring_edit" height="400">
 
+
 **Credit/debit cards**
 
 In this step you add card as payment method in the web shop. You must complete the steps for each currency.
 
 1. Go to setup > Accounting > Payment Processing Profiles > ‘Add AltaPay Plugin Profile’.
 
-![altapay_plugin_profile](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/altapay_plugin_profile.jpg)
+<img src="https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/altapay_plugin_profile.png" alt="altapay_plugin_profile" width="400">
 
 2. Complete the details, using the notes below for guidance.
 
@@ -134,12 +135,16 @@ In this step you add card as payment method in the web shop. You must complete t
     <td>Add terminal.</td>
   </tr>
   <tr>
+    <td><strong>AltaPay 3DSecure Auth</strong></td>
+    <td>Enable this, if you want to enable AltaPay 3dsecure authentication. You should enable Authentications option from Gateway Request Types as well.</td>
+  </tr>
+  <tr>
     <td><strong>Alternative payment</strong></td>
     <td>Leave the checkbox unchecked.</td>
   </tr>
   <tr>
     <td><strong>Gateway Request Types</strong></td>
-    <td>Add the types that are needed for the terminal.</td>
+    <td>Add the types that are needed for the terminal. To process payments with 3D Secure v1 or v2, check the Authentications box in the Gateway Request Types.</td>
   </tr>
 </tbody>
 </table>
@@ -602,7 +607,7 @@ Click on the “Select file” and select a funding file that has been downloade
 
 When the funding file is successfully uploaded, there will be a message “Funding files successfully handled” and there will be an option to upload another funding file. If the funding data couldn’t be populated within NetSuite, log entries will be shown, leading up to the error. For further details, see the log files.
 
-# FAQs
+# FAQ
 
 **Where can I find the log files?**
 > In the case where you experience an issue with the AltaPay bundle we would like you to provide us with the steps leading to the issue and a log file. You can access the log file by following three simple steps.
