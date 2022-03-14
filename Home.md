@@ -17,6 +17,8 @@ Installing this plug-in will enable the web shop to handle card transactions thr
 
 [Alternative Payment Methods](#alternative-payment-methods)
 
+* [Apple Pay Integration](#apple-pay-integration)
+
 [Address Verification System](#avs)
 
 [Reconciliation](#reconciliation)
@@ -71,14 +73,14 @@ You can configure the NetSuite plugin to meet your (merchant’s) needs. This in
 AltaPay provides the following, and they will be required to configure the plugin.
 
 - AltaPay credentials
-  - Username
-  - Password
+	- Username
+	- Password
 
 - AltaPay gateway information
 
-  - Terminal
-  - Gateway
-  
+	- Terminal
+	- Gateway
+	
 **Adding a payment method**
 
 The standard configuration connects the bundle with the test gateway. Follow the below steps to connect the bundle with AltaPay’s production gateway.
@@ -172,7 +174,7 @@ In this step you add card as payment method in the web shop. You must complete t
   <tr>
     <td><strong>SUPPORTING MERCHANT ACCOUNTS</strong></td>
     <td>Select the Payment processing profile you want to match to the payment method. (NAME in the Payment Processing Profile screen).
-  </td>
+	</td>
   </tr>
   <tr>
     <td><strong>Flag</strong></td>
@@ -411,6 +413,41 @@ Add payment form
 2. Find the ‘ns_form.html’ in the ‘Alternative payments’ subfolder
 3. Go to: Documents > Files > File Cabinet > Web Hosting Files > Live Hosting > site
 4. Click on ‘Add file’ and select the ‘ns_form.html’
+
+## Apple Pay Integration
+
+To integrate the Apple Pay payments in SCA follow the same steps mentioned in the  [Alternative Payment Methods](#alternative-payment-methods) except for enabling ALTERNATIVE PAYMENTS checkbox, enable APPLE PAY PAYMENTS checkbox from **Altapay Configuration** section and then follow below steps:
+
+1. Configure Extension Development Environment
+   * Set up extension developer tools. See ‘Set Up Extension Developer Tools’ in NetSuite Help Center for more details.
+
+      ![setup_extension_dev_tools](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/setup_extension_dev_tools.jpg)
+
+    * Fetch activated extensions from NetSuite account.
+    * Download the zip file from the GitHub repository.
+    * Copy the folder ‘IntegrateApplePay’ from Alternative payments > Apple Pay Integration and paste it into **Workspace** directory.
+    * Deploy the extension.
+
+2. Activate and configure the extension
+
+    * Navigate to Commerce > Extensions > Extension Manager and **Activate** the extension.
+    ![activate_extension](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/activate_extension.jpg)  
+    * To configure the extension navigate to Commerce > Websites > Configuration  and select the Website and Domain and click on the **Configure** button.
+    * Update the configurations in the **AltaPay Apple Pay Configuration** tab and Save the settings.
+    ![apple_pay_configuration](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/apple_pay_configuration.jpg)
+
+3. Add User Event on Sales Order
+    * Navigate to Customization > Scripting > Scripts > New
+    * Upload **updatePaymentCustomData.js** file from **Alternative payments** > **Apple Pay Integration** > **User Events** folder and click on **Save**.
+    ![add_new_script](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/add_new_script.jpg)
+    * Click on **Create Script Record** button.
+    ![create_script_record](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/create_script_record.jpg)
+    * Enter the script details.
+    ![custom_data_details](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/custom_data_details.jpg)
+    * Click on **Deploy Script** button.
+    ![deploy_custom_script](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/deploy_custom_script.jpg)
+    * Select the configurations make sure your script applies to order, status is released and execure role is administrator and then click on **Save** button. 
+    ![deploy_script_details](https://github.com/AltaPay/plugin-netsuite/blob/main/Docs/Configuration/deploy_script_details.jpg)
 
 # AVS
 
